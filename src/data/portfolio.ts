@@ -60,6 +60,7 @@ export const PROJECTS: Project[] = [
       "Smart diagnostic features to spot anomalies and waste quickly",
       "Built in a collaborative innovation-project setting at Da Vinci College",
     ],
+    githubUrl: "https://github.com/BlackBerry079/E-solutions_project_Dashboard",
     status: "Innovation Project",
   },
   {
