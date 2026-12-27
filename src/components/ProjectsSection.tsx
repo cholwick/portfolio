@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { ArrowUpRight, Code2, Cpu, Gamepad2, Layers, X, CheckCircle2 } from "lucide-react";
 import GitHubIcon from "@/components/GitHubIcon";
+import { useCloseOnEscape } from "@/lib/useCloseOnEscape";
 import { PROJECTS, type Project, type ProjectCategory } from "@/data/portfolio";
 
 type FilterOption = "All" | ProjectCategory;
@@ -23,6 +24,7 @@ function CategoryIcon({ category }: { category: ProjectCategory }) {
 export default function ProjectsSection() {
   const [activeFilter, setActiveFilter] = useState<FilterOption>("All");
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
+  useCloseOnEscape(selectedProject !== null, () => setSelectedProject(null));
 
   const visibleProjects =
     activeFilter === "All"
@@ -116,10 +118,14 @@ export default function ProjectsSection() {
               </div>
 
               <div className="mt-6 flex items-center justify-between border-t-2 border-dashed border-[#111118]/20 pt-4">
-                <span className="inline-flex items-center gap-1 text-sm font-bold text-[#111118]">
+                <button
+                  type="button"
+                  aria-label={`Inspect details of ${project.title}`}
+                  className="inline-flex cursor-pointer items-center gap-1 text-sm font-bold text-[#111118]"
+                >
                   Inspect details
                   <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                </span>
+                </button>
                 {project.githubUrl && (
                   <a
                     href={project.githubUrl}
@@ -147,7 +153,7 @@ export default function ProjectsSection() {
             role="dialog"
             aria-modal="true"
             aria-label={selectedProject.title}
-            className="brutal-card relative w-full max-w-xl overflow-hidden rounded-3xl bg-white"
+            className="brutal-card relative max-h-[90dvh] w-full max-w-xl overflow-y-auto rounded-3xl bg-white"
             onClick={(e) => e.stopPropagation()}
           >
             <div

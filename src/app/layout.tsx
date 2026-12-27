@@ -24,6 +24,12 @@ export const metadata: Metadata = {
   title: "Lake Arderne — Developer, Builder & Game Creator",
   description:
     "Bold & colorful portfolio of Lake Arderne — Software Development student at Da Vinci College building full-stack web apps, smart IoT dashboards, and Godot games.",
+  openGraph: {
+    type: "website",
+    title: "Lake Arderne — Developer, Builder & Game Creator",
+    description:
+      "Software Development student at Da Vinci College building full-stack web apps, smart IoT dashboards, and Godot games.",
+  },
 };
 
 export default function RootLayout({
